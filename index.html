@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Greek Mythology Family Tree</title>
+<style>
+:root{--bg:#090d16;--gold:#d4af37;--tx:#f3ead3;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:13px system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--gold);background:#0c1220;position:relative;z-index:5}
+h1{font:600 18px Georgia,serif;margin:0;color:var(--tx)}small,.cnt{color:#9aa3b8}
+button,input{font:inherit;background:#121a2e;color:var(--tx);border:1px solid #d4af3766;border-radius:6px;padding:4px 9px}
+button{cursor:pointer}button:hover,button.on{border-color:var(--gold);background:#1c2640}
+.f{border-left:4px solid var(--c)}.f.o{opacity:.35}
+#sw{position:relative}#r{position:absolute;top:100%;left:0;background:#0c1220;border:1px solid var(--gold);min-width:200px;z-index:9}#r a{display:block;padding:5px 9px;cursor:pointer}#r a:hover{background:#1c2640}
+main{flex:1;position:relative;min-height:0}svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.nd{cursor:pointer}.nd rect{fill:#0f1626;stroke-width:1.5}.nd text{fill:var(--tx);font-size:12px;pointer-events:none}.nd:hover rect{fill:#1c2640}
+.nd.sel rect{stroke-width:4;animation:p 1.2s infinite}@keyframes p{50%{stroke-width:7;opacity:.6}}
+.v{fill:none;stroke-width:1.6;pointer-events:none}.e:hover .v,.e.on .v{stroke-width:4.5;filter:drop-shadow(0 0 4px currentColor)}.e{cursor:pointer;color:var(--gold)}
+.e.c{color:#e0457b}.e.c .v{stroke-dasharray:6 4}.e.m{color:#a855f7}.v{stroke:currentColor}.e.p .v{opacity:.6}.h{fill:none;stroke:transparent;stroke-width:14}
+.lb{fill:var(--gold);font:600 12px Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+#p{position:absolute;top:0;right:0;bottom:0;width:290px;max-width:100%;background:#0c1220f2;border-left:1px solid var(--gold);padding:14px;overflow:auto;box-sizing:border-box}
+#p h2{font:600 22px Georgia,serif;margin:0 0 6px}#p h3{margin:14px 0 4px;color:var(--gold);font-size:12px;text-transform:uppercase}#p p{margin:6px 0;line-height:1.5}#p a,.x{cursor:pointer}#p a{color:#9fc5ff}#p .x{float:right}.t{color:#9aa3b8;font-style:italic}
+.bd{color:#000;border-radius:9px;padding:1px 9px;font-weight:600}
+#lg{position:absolute;left:8px;bottom:8px;background:#0c1220cc;border:1px solid #d4af3744;border-radius:6px;padding:6px 9px;line-height:1.6;font-size:12px}
+.e.hl .v{stroke-width:3.6;opacity:1!important;filter:drop-shadow(0 0 3px currentColor)}.tb{margin:6px 0;border-color:var(--gold)}
+#mm{position:absolute;right:8px;bottom:8px;width:190px;height:125px;background:#0c1220e6;border:1px solid var(--gold);border-radius:6px;cursor:pointer}#p:not([hidden])~#mm{right:298px}
+</style></head><body>
+<header><h1>Greek Mythology Family Tree</h1><span class="cnt" id="ct"></span>
+<div id="sw"><input id="q" placeholder="Search beings…" autocomplete="off"><div id="r"></div></div>
+<span id="fl"></span><button id="fm">Focus Mode</button><button id="rd">🎲 Random Being</button><button id="clr" hidden>Clear Trace</button><button id="cp">Copy Link</button><button id="ex">Export JSON</button><button id="zi">+</button><button id="zo">−</button><button id="rs">Reset View</button></header>
+<main><svg id="s"><g id="w"></g></svg>
+<div id="lg"><span style="color:#d4af37">━</span> Parent–child &nbsp;<span style="color:#e0457b">╍</span> Consorts/lovers &nbsp;<span style="color:#a855f7">━</span> Creation/transformation<br><small>Click a being or a line · drag to pan · scroll to zoom</small></div>
+<div id="p" hidden></div><svg id="mm"></svg></main>
+<script>
+const D=`Chaos|P|Void|The yawning void from which all existence emerged in Hesiod’s Theogony. Chaos is the first being and the ancestor of Gaia, Tartarus, Eros, Erebus and Nyx.|
+Gaia|P|Earth|Primordial Earth and mother of all that lives. She bore Uranus and Pontus unaided, then the Titans, Cyclopes and monsters, and plotted against both Uranus and, later, Zeus.|chaos
+Tartarus|P|Abyss|The dark abyss far beneath Hades, used as a prison for the defeated Titans. As a primordial being he fathered Typhon with Gaia.|chaos
+Eros|P|Desire|Primal force of love and attraction.|chaos
+Erebus|P|Darkness|Shadow of the Underworld.|chaos
+Nyx|P|Night|Primordial Night, so feared that even Zeus avoided her. With Erebus she bore Aether and Hemera; alone she bore Sleep, Death, Strife, Doom and other dark spirits.|chaos
+Uranus|P|Sky|The starry sky, born of Gaia and later her mate. He imprisoned his monstrous children until Cronus, armed with Gaia’s sickle, castrated him and seized the cosmos.|gaia
+Pontus|P|Sea|The primordial sea.|gaia
+Hypnos|G|Sleep|Twin of Death; lulls gods and mortals.|nyx,erebus
+Thanatos|G|Death|Gentle death; twin of Sleep.|nyx,erebus
+Nemesis|G|Retribution|Punishes arrogance and hubris.|nyx
+Eris|G|Strife|Threw the golden apple of discord.|nyx
+Cronus|T|King of Titans|Youngest Titan and king of the Golden Age, who deposed Uranus with a sickle. Fearing a prophecy, he swallowed his children until Zeus forced him to disgorge them and overthrew him.|uranus,gaia
+Rhea|T|Mother of gods|Titaness of motherhood and sister-wife of Cronus. She saved Zeus by handing Cronus a swaddled stone and hiding the infant in Crete.|uranus,gaia
+Oceanus|T|World-river|The river encircling the world.|uranus,gaia
+Tethys|T|Fresh waters|Titaness of streams; wife of Oceanus.|uranus,gaia
+Hyperion|T|Light|Father of Sun, Moon and Dawn.|uranus,gaia
+Theia|T|Sight|Titaness of shining; mother of Helios.|uranus,gaia
+Coeus|T|Intellect|Father of Leto.|uranus,gaia
+Phoebe|T|Radiance|Grandmother of Apollo and Artemis.|uranus,gaia
+Iapetus|T|Mortality|Father of Atlas and Prometheus.|uranus,gaia
+Mnemosyne|T|Memory|Mother of the nine Muses.|uranus,gaia
+Themis|T|Divine law|Counsellor of Zeus.|uranus,gaia
+Clymene|T|Oceanid|Mother of Atlas and Prometheus.|oceanus,tethys
+Metis|T|Cunning|Swallowed by Zeus; Athena later sprang from his head.|oceanus,tethys
+Doris|T|Oceanid|Mother of the fifty Nereids.|oceanus,tethys
+Atlas|T|Sky-bearer|Titan condemned to hold up the sky after the Titanomachy. By the Oceanid Pleione he fathered the Pleiades, including Maia, and by tradition Calypso.|iapetus,clymene
+Prometheus|T|Forethought|Titan of forethought who championed mankind and stole fire from Olympus. Zeus chained him to a rock where an eagle devoured his liver until Heracles freed him.|iapetus,clymene
+Helios|T|Sun|Titan of the sun who drives his blazing chariot across the sky each day. Father of Circe, Aeetes, Pasiphae and the reckless Phaethon.|hyperion,theia
+Selene|T|Moon|Drives the moon chariot at night.|hyperion,theia
+Eos|T|Dawn|Rosy-fingered goddess of dawn.|hyperion,theia
+Asteria|T|Falling stars|Mother of Hecate.|coeus,phoebe
+Leto|T|Motherhood|Bore Apollo and Artemis while hunted by Hera.|coeus,phoebe
+Hecate|G|Witchcraft|Goddess of crossroads, magic and the night.|perses,asteria
+Zeus|G|King of the gods|King of the gods, ruling the sky from Olympus with the thunderbolt. Youngest son of Cronus, he won the Titanomachy and fathered gods, heroes and royal dynasties across the myths.|cronus,rhea
+Hera|G|Queen of the gods|Queen of Olympus and goddess of marriage, wife and sister of Zeus. She pursued his lovers and their children, above all Heracles, with relentless vengeance.|cronus,rhea
+Poseidon|G|Sea|God of the sea, earthquakes and horses, brother of Zeus, who rules the waves with his trident. His offspring include Triton, Polyphemus and, by Medusa, Pegasus.|cronus,rhea
+Demeter|G|Harvest|Goddess of grain and harvest. Her grief when Hades abducted her daughter Persephone brought famine until Zeus arranged Persephone’s yearly return.|cronus,rhea
+Hades|G|Underworld|Lord of the Underworld and the dead, brother of Zeus, who abducted Persephone to be his queen.|cronus,rhea
+Hestia|G|Hearth|Gentle keeper of the sacred hearth.|cronus,rhea
+Athena|G|Wisdom & war|Goddess of wisdom, craft and strategic warfare, born fully armed from Zeus’s head after he swallowed her mother Metis. She patronises heroes such as Perseus, Heracles and Odysseus.|zeus,metis
+Apollo|G|Sun & music|God of light, music, prophecy and healing, twin of Artemis. He slew Python to claim Delphi’s oracle and fathered healers and bards such as Asclepius and Orpheus.|zeus,leto
+Artemis|G|The hunt|Virgin goddess of the hunt, wild places and the moon, twin of Apollo, who punished trespassers such as Actaeon with fierce wrath.|zeus,leto
+Ares|G|War|God of war and bloodshed, son of Zeus and Hera. Disliked by most gods, he was Aphrodite’s lover and the father of Phobos, Deimos and Harmonia.|zeus,hera
+Hephaestus|G|Forge|Lame god of fire and the forge who made the gods’ weapons and the first woman, Pandora. Hesiod has Hera bear him alone; he was wed to Aphrodite.|hera
+Aphrodite|G|Love & beauty|Goddess of love and beauty, risen from the sea foam where Uranus’s severed parts fell. Wife of Hephaestus and lover of Ares, she bore Aeneas to Anchises and set the Trojan War in motion by promising Helen to Paris.|uranus
+Hermes|G|Messenger|Swift messenger of the gods and patron of travellers, thieves and boundaries, who guides souls to Hades. He fathered Pan and aided heroes such as Perseus.|zeus,maia
+Dionysus|G|Wine & revelry|God of wine, ecstasy and theatre, twice-born from Semele’s ashes and Zeus’s thigh. His cult drove the Theban women, including his own aunts, to frenzy.|zeus,semele
+Persephone|G|Queen of the dead|Daughter of Zeus and Demeter, abducted by Hades to be queen of the dead. Her yearly return from the Underworld marks the seasons.|zeus,demeter
+Maia|T|Pleiad|Mountain nymph; mother of Hermes.|atlas,pleione
+Pan|G|The wild|Goat-legged god of shepherds.|hermes,dryope
+Asclepius|H|Medicine|Raised from the dead by his own skill; struck down by Zeus.|apollo,coronis
+Nereus|G|Old man of the sea|Truthful, shape-shifting sea god.|pontus,gaia
+Thetis|G|Sea nymph|Nereid; mother of Achilles.|nereus,doris
+Amphitrite|G|Sea queen|Nereid wed to Poseidon.|nereus,doris
+Triton|G|Sea herald|Calms waves with his conch.|poseidon,amphitrite
+Phorcys|G|Sea elder|Father of sea monsters.|pontus,gaia
+Ceto|G|Sea monsters|Mother of the Gorgons.|pontus,gaia
+Typhon|M|Father of monsters|Monstrous son of Gaia and Tartarus who nearly toppled Zeus before being buried beneath Mount Etna. With Echidna he fathered Cerberus, the Hydra, the Chimera and other monsters.|gaia,tartarus
+Echidna|M|Mother of monsters|Half-woman, half-serpent who lurked in a cave and bore many of Greek myth’s monsters to Typhon.|phorcys,ceto
+Cerberus|M|Hound of Hades|Three-headed guardian of the dead.|typhon,echidna
+Hydra|M|Lernaean Hydra|Many-headed; slain by Heracles.|typhon,echidna
+Chimera|M|Fire-breather|Lion, goat and serpent; slain by Bellerophon.|typhon,echidna
+Sphinx|M|The riddler|Terrorised Thebes until Oedipus answered her riddle.|typhon,echidna
+Medusa|M|Gorgon|The only mortal Gorgon, whose gaze turned onlookers to stone. Cursed by Athena after Poseidon violated her, she was beheaded by Perseus; Pegasus and Chrysaor sprang from her neck.|phorcys,ceto
+Pegasus|M|Winged horse|Sprang from Medusa’s neck.|medusa,poseidon
+Polyphemus|M|Cyclops|Man-eating giant blinded by Odysseus.|poseidon,thoosa
+Minotaur|M|Bull-man|Imprisoned in Daedalus’s Labyrinth.|pasiphae,cretanbull
+Chiron|M|Wise centaur|Immortal tutor of heroes.|cronus,philyra
+Acrisius|X|King of Argos|Imprisoned Danaë; killed by Perseus’s discus.|@4
+Danae|X|Princess of Argos|Mother of Perseus.|acrisius
+Perseus|H|Gorgon-slayer|Argive hero, son of Zeus and Danaë, who beheaded Medusa with help from Athena and Hermes and rescued Andromeda from a sea monster. Ancestor of Heracles.|zeus,danae
+Andromeda|X|Ethiopian princess|Chained to a rock for a sea monster; saved by Perseus.|cepheus,cassiopeia
+Alcmene|X|Queen of Tiryns|Mother of Heracles.|electryon
+Heracles|H|Greatest hero|Greatest of Greek heroes, son of Zeus and the mortal Alcmene. Persecuted by Hera, he completed the Twelve Labours for Eurystheus and was finally deified.|zeus,alcmene
+Agenor|X|King of Tyre|Father of Europa and Cadmus.|poseidon
+Europa|X|Phoenician princess|Carried to Crete by Zeus as a bull.|agenor,telephassa
+Cadmus|X|Founder of Thebes|Sowed the dragon’s teeth.|agenor,telephassa
+Semele|X|Theban princess|Burned up seeing Zeus in his glory.|cadmus,harmonia
+Minos|X|King of Crete|King of Crete, son of Zeus and Europa, who commissioned the Labyrinth for the Minotaur and after death became a judge of the dead.|zeus,europa
+Pasiphae|X|Queen of Crete|Mother of the Minotaur.|helios,perse
+Ariadne|X|Cretan princess|Gave Theseus the thread through the Labyrinth.|minos,pasiphae
+Aegeus|X|King of Athens|Leapt into the sea that bears his name.|@5
+Theseus|H|King of Athens|Athenian hero who slew the Minotaur with Ariadne’s help and unified Attica. Raised in Troezen, he claimed Aegeus as father, though some myths name Poseidon.|aegeus
+Laius|X|King of Thebes|Killed by his own son.|labdacus
+Jocasta|X|Queen of Thebes|Mother and wife of Oedipus.|@6
+Oedipus|X|King of Thebes|King of Thebes who solved the Sphinx’s riddle and unknowingly killed his father Laius and married his mother Jocasta, fulfilling a dread prophecy.|laius,jocasta
+Peleus|X|King of Phthia|Mortal husband of Thetis.|aeacus,endeis,@5
+Achilles|H|Greatest Greek warrior|Greatest Greek warrior at Troy, son of Peleus and the sea nymph Thetis. His wrath and the death of Patroclus drive the Iliad, and Paris’s arrow struck his one vulnerable spot, the heel.|peleus,thetis
+Leda|X|Queen of Sparta|Visited by Zeus as a swan.|@4
+Helen|H|Face that launched ships|Daughter of Zeus and Leda and the most beautiful woman alive. Her abduction by, or flight with, Paris triggered the Trojan War.|zeus,leda
+Tantalus|X|King of Lydia|Eternally tormented for serving his son.|zeus
+Pelops|X|King of Pisa|Revived with an ivory shoulder.|tantalus
+Atreus|X|King of Mycenae|Cursed patriarch of his House.|pelops,hippodamia
+Agamemnon|X|King of Mycenae|Led the Greeks at Troy.|atreus
+Menelaus|X|King of Sparta|Husband of Helen.|atreus
+Clytemnestra|X|Queen of Mycenae|Murdered Agamemnon.|tyndareus,leda
+Orestes|X|Prince of Mycenae|Avenged his father.|agamemnon,clytemnestra
+Priam|X|King of Troy|Father of Hector and Paris.|@7
+Hector|X|Prince of Troy|Troy’s champion; slain by Achilles.|priam,hecuba
+Paris|X|Prince of Troy|Judged the goddesses’ beauty contest.|priam,hecuba
+Anchises|X|Trojan prince|Loved by Aphrodite.|@7
+Aeneas|H|Trojan hero|Ancestor of the Romans.|anchises,aphrodite
+Odysseus|X|King of Ithaca|Cunning king of Ithaca who devised the Trojan Horse, then spent ten years returning home past Polyphemus, Circe and the Sirens to reclaim his wife Penelope.|laertes,anticlea
+Telemachus|X|Prince of Ithaca|Son of Odysseus.|odysseus,penelope
+Circe|H|Sorceress|Turned men into swine.|helios,perse
+Aeetes|X|King of Colchis|Guardian of the Golden Fleece.|helios,perse
+Medea|X|Sorceress|Colchian sorceress and granddaughter of Helios who helped Jason win the Fleece, then avenged his betrayal by killing their children and his new bride.|aeetes,idyia
+Jason|X|Argonaut|Prince of Iolcus who led the Argonauts to Colchis for the Golden Fleece, winning it with Medea’s sorcery before abandoning her.|aeson,alcimede
+Orpheus|X|Divine bard|Legendary bard whose lyre charmed beasts and trees. He descended to Hades for Eurydice but lost her when he looked back.|apollo,calliope
+Phaethon|H|Reckless charioteer|Struck down for crashing the sun chariot.|helios,clymene
+Orion|H|Giant hunter|Became a constellation.|poseidon
+Phanes|P|First-born|Orphic god of creation.|chaos
+Ananke|P|Necessity|Inevitability itself.|chaos
+Aether|P|Upper air|The bright air the gods breathe.|erebus,nyx
+Hemera|P|Day|Daylight, sister-wife of Aether.|erebus,nyx
+Thalassa|P|The sea|Personified sea.|aether,hemera
+Ourea|P|Mountains|Born of Gaia alone.|gaia
+Moros|G|Doom|Spirit of fated destruction.|nyx
+Ker|G|Violent death|Carrion spirits of the battlefield.|nyx
+Momus|G|Mockery|Blame and satire.|nyx
+Geras|G|Old age|Withers all mortals.|nyx
+Apate|G|Deceit|Spirit of trickery.|nyx
+Oizys|G|Misery|Spirit of anguish.|nyx
+Morpheus|G|Dreams|Shapes human forms in dreams.|hypnos
+Phobetor|G|Nightmares|Appears as beasts.|hypnos
+Phantasos|G|Fantasy|Dreams of objects.|hypnos
+Alecto|G|Erinys|Unceasing Fury.|gaia,uranus
+Megaera|G|Erinys|Jealous Fury.|gaia,uranus
+Tisiphone|G|Erinys|Fury of murder.|gaia,uranus
+Brontes|M|Cyclops|Thunder.|uranus,gaia
+Steropes|M|Cyclops|Lightning.|uranus,gaia
+Arges|M|Cyclops|The bright one.|uranus,gaia
+Briareus|M|Hundred-hander|Strongest of the three.|uranus,gaia
+Cottus|M|Hundred-hander|Guarded the Titans in Tartarus.|uranus,gaia
+Gyges|M|Hundred-hander|Fifty heads, hundred arms.|uranus,gaia
+Dione|T|Titaness|Mother of Aphrodite in Homer.|uranus,gaia
+Crius|T|Constellations|Father of Astraeus and Pallas.|uranus,gaia
+Eurynome|T|Oceanid|Mother of the Graces.|oceanus,tethys
+Styx|T|Oath river|Goddess the gods swear by.|oceanus,tethys
+Tyche|G|Fortune|Goddess of luck.|oceanus,tethys
+Electra|T|Oceanid|Mother of Iris and the Harpies.|oceanus,tethys
+Astraeus|T|Dusk|Father of stars and winds.|crius,eurybia
+Pallas|T|Warcraft|Father of Victory and Strength.|crius,eurybia
+Boreas|G|North wind|Winter blast.|astraeus,eos
+Zephyrus|G|West wind|Gentle spring breeze.|astraeus,eos
+Notus|G|South wind|Storm wind of late summer.|astraeus,eos
+Eurus|G|East wind|Wind of the dawn.|astraeus,eos
+Nike|G|Victory|Winged goddess of triumph.|pallas,styx
+Kratos|G|Strength|Zeus’s enforcer.|pallas,styx
+Bia|G|Force|Zeus’s enforcer.|pallas,styx
+Zelus|G|Zeal|Rivalry and devotion.|pallas,styx
+Hebe|G|Youth|Cupbearer of Olympus.|zeus,hera
+Eileithyia|G|Childbirth|Eases labour.|zeus,hera
+Enyo|G|War horror|Sacker of cities.|zeus,hera
+Deimos|G|Terror|Companion of Ares.|ares,aphrodite
+Phobos|G|Fear|Companion of Ares.|ares,aphrodite
+Harmonia|G|Concord|Wife of Cadmus.|ares,aphrodite
+Priapus|G|Fertility|Garden god.|dionysus,aphrodite
+Hygieia|G|Health|Daughter of Asclepius.|asclepius,epione
+Thaumas|G|Wonder|Sea god; father of Iris.|pontus,gaia
+Iris|G|Rainbow|Messenger of Hera.|thaumas,electra
+Galatea|G|Nereid|Loved by Polyphemus.|nereus,doris
+Proteus|G|Shape-shifter|Prophetic sea herdsman.|oceanus,tethys
+Achelous|G|River god|Father of the Sirens.|oceanus,tethys
+Ganymede|X|Cupbearer|Carried off by Zeus’s eagle.|@6
+Python|M|Delphic serpent|Slain by Apollo.|gaia
+Orthrus|M|Two-headed hound|Guarded Geryon’s cattle.|typhon,echidna
+Ladon|M|Hundred-headed dragon|Guarded the golden apples.|typhon,echidna
+Caucasian Eagle|M|Liver-eater|Tormented Prometheus.|typhon,echidna
+Nemean Lion|M|Invulnerable lion|First Labour of Heracles.|typhon,echidna
+Crommyonian Sow|M|Giant sow|Slain by Theseus.|typhon,echidna
+Stheno|M|Gorgon|Immortal sister of Medusa.|phorcys,ceto
+Euryale|M|Gorgon|Immortal sister of Medusa.|phorcys,ceto
+Scylla|M|Sea monster|Six-headed cliff dweller.|phorcys,ceto
+Cetus|M|Sea monster|Sent to devour Andromeda.|phorcys,ceto
+Chrysaor|M|Golden warrior|Sprang from Medusa’s neck.|medusa,poseidon
+Geryon|M|Three-bodied giant|Slain by Heracles.|chrysaor,callirhoe
+Charybdis|M|Whirlpool|Swallows ships thrice daily.|poseidon,gaia
+Cretan Bull|M|White bull|Father of the Minotaur’s mother’s desire.|poseidon
+Argus Panoptes|M|All-seeing giant|Set to watch Io.|gaia
+Talos|M|Bronze giant|Guardian of Crete.|hephaestus
+Empusa|M|Shape-shifting spectre|Hecate’s attendant.|hecate
+Lamia|M|Child-eater|Cursed by Hera.|poseidon
+Stymphalian Birds|M|Bronze-beaked birds|Sixth Labour of Heracles.|ares
+Calydonian Boar|M|Giant boar|Sent by Artemis.|artemis
+Ixion|X|King of the Lapiths|Bound to a fiery wheel.|@5
+Centaurus|M|Ancestor of centaurs|Son of Ixion.|ixion,nephele
+Nessus|M|Centaur|Killed by Heracles; poisoned shirt.|centaurus
+Pirithous|X|Lapith king|Friend of Theseus.|ixion
+Cepheus|X|King of Ethiopia|Father of Andromeda.|@6
+Cassiopeia|X|Queen of Ethiopia|Boasted of her beauty.|@6
+Amphitryon|X|Theban general|Husband of Alcmene.|@5
+Iphicles|X|Twin of Heracles|Mortal son of Amphitryon.|amphitryon,alcmene
+Megara|X|Theban princess|First wife of Heracles.|@7
+Deianira|X|Wife of Heracles|Unwittingly poisoned him.|oeneus,althaea,@7
+Omphale|X|Queen of Lydia|Heracles served her.|@7
+Auge|X|Arcadian priestess|Mother of Telephus.|@7
+Hyllus|X|Son of Heracles|Ancestor of the Heraclids.|heracles,deianira
+Telephus|H|King of Mysia|Wounded by Achilles.|heracles,auge
+Ino|X|Nurse of Dionysus|Became a sea goddess.|cadmus,harmonia
+Agave|X|Theban princess|Tore her son apart.|cadmus,harmonia
+Autonoe|X|Theban princess|Mother of Actaeon.|cadmus,harmonia
+Actaeon|X|Hunter|Turned into a stag.|aristaeus,autonoe
+Pentheus|X|King of Thebes|Killed by the Maenads.|echion,agave
+Antigone|X|Theban princess|Buried her brother.|oedipus,jocasta
+Ismene|X|Theban princess|Sister of Antigone.|oedipus,jocasta
+Polynices|X|Theban prince|Led the Seven against Thebes.|oedipus,jocasta
+Eteocles|X|King of Thebes|Died fighting his brother.|oedipus,jocasta
+Pittheus|X|King of Troezen|Grandfather of Theseus.|@4
+Aethra|X|Princess of Troezen|Mother of Theseus.|pittheus
+Phaedra|X|Cretan princess|Loved her stepson.|minos,pasiphae
+Hippolytus|X|Son of Theseus|Devotee of Artemis.|theseus,hippolyta
+Daedalus|X|Master craftsman|Built the Labyrinth.|@6
+Icarus|X|Boy aviator|Flew too near the sun.|daedalus,naucrate
+Cecrops|H|First king of Athens|Half man, half snake.|gaia
+Erechtheus|H|King of Athens|Born of Hephaestus’s seed.|hephaestus,gaia
+Orithyia|X|Athenian princess|Carried off by Boreas.|erechtheus,praxithea
+Aeson|X|King of Iolcus|Father of Jason.|@5
+Pelias|X|Usurper of Iolcus|Sent Jason for the Fleece.|poseidon,tyro
+Deucalion|X|Flood survivor|Built an ark.|prometheus,pronoia
+Pyrrha|X|Flood survivor|Wife of Deucalion.|epimetheus,pandora
+Hellen|X|Ancestor of the Hellenes|The Greeks are named for him.|deucalion,pyrrha
+Eurydice|X|Wife of Orpheus|Lost to a snakebite.|@7
+Bellerophon|H|Chimera-slayer|Rode Pegasus.|poseidon
+Atalanta|X|Huntress|Outran every suitor.|@7
+Meleager|X|Calydonian hero|Slew the boar.|oeneus,althaea,@7
+Hyacinthus|X|Spartan prince|Killed by a discus.|@7
+Cinyras|X|King of Cyprus|Father of Adonis.|@7
+Myrrha|X|Cypriot princess|Became a myrrh tree.|@7
+Adonis|X|Beautiful youth|Loved by Aphrodite.|cinyras,myrrha
+Endymion|X|Eternal sleeper|Loved by Selene.|@7
+Midas|X|King of Phrygia|Golden touch.|@7
+Hecuba|X|Queen of Troy|Mother of Hector.|@7
+Cassandra|X|Prophetess|Cursed never to be believed.|priam,hecuba
+Telamon|X|King of Salamis|Father of Ajax.|aeacus,endeis,@5
+Ajax|X|Greek champion|Huge shield, tragic end.|telamon,periboea
+Laertes|X|King of Ithaca|Father of Odysseus.|@6
+Anticlea|X|Queen of Ithaca|Mother of Odysseus.|@6
+Penelope|X|Queen of Ithaca|Waited twenty years.|icarius,@7
+Calypso|T|Nymph of Ogygia|Held Odysseus seven years.|atlas,pleione
+Patroclus|X|Achilles’s companion|Slain by Hector.|@7
+Ascanius|X|Son of Aeneas|Founded Alba Longa.|aeneas,creusa
+Iphigenia|X|Princess of Mycenae|Sacrificed at Aulis.|agamemnon,clytemnestra
+Electra of Mycenae|X|Princess|Urged Orestes to vengeance.|agamemnon,clytemnestra
+Tyndareus|X|King of Sparta|Stepfather of Helen.|@4
+Castor|H|Mortal Dioscuri|Horse-tamer twin.|leda,tyndareus
+Pollux|H|Immortal Dioscuri|Boxer twin.|zeus,leda
+Hippodamia|X|Princess of Pisa|Won by Pelops.|oenomaus,sterope,@6
+Thyestes|X|Brother of Atreus|Fed his own sons.|pelops,hippodamia
+Aegisthus|X|Usurper of Mycenae|Son of Thyestes.|thyestes,pelopia
+Chronos|P|Time|Primordial god of time, often confused with Cronus.|
+Nesoi|P|Islands|Primordial spirits of islands.|gaia
+Eleos|G|Mercy|Personification of pity and compassion.|nyx
+Pleione|T|Oceanid|Mother of the Pleiades by Atlas.|oceanus,tethys
+Inachus|G|River god|Argive river god and father of Io.|oceanus,tethys
+Peneus|G|River god|Thessalian river god; father of Daphne.|oceanus,tethys
+Scamander|G|River god|Trojan river god who fought Achilles.|oceanus,tethys
+Asopus|G|River god|Father of Aegina and many nymphs.|oceanus,tethys
+Perses|T|Titan of destruction|Father of Hecate with Asteria.|crius,eurybia
+Leucothea|G|Sea goddess|Formerly Ino; aids sailors in distress.|ino
+Palaemon|G|Sea god|Formerly Melicertes; protector of mariners.|ino,athamas
+Glaucus of Anthedon|G|Sea god|Fisherman turned immortal sea prophet.|poseidon
+Erymanthian Boar|M|Giant mountain boar|Captured alive by Heracles.|typhon,echidna
+Ceryneian Hind|M|Golden-antlered deer|Sacred to Artemis; tracked by Heracles.|artemis
+Mares of Diomedes|M|Man-eating horses|Tamed by Heracles in his Eighth Labour.|ares
+Proetus|X|King of Tiryns|Twin brother of Acrisius.|@4
+Electryon|X|King of Mycenae|Father of Alcmene.|perseus,andromeda
+Rhadamanthus|X|Judge of the dead|Ruler in Elysium.|zeus,europa
+Sarpedon|H|Lycian hero|Fought for Troy.|zeus,europa
+Aeacus|H|King of Aegina|Later a judge of the dead.|zeus,aegina
+Dardanus|H|Founder of Dardania|Ancestor of the Trojans.|zeus,electrapleiad
+Tros|X|King of Troy|Gave his name to Troy.|dardanus
+Ilus|X|Founder of Ilium|Son of Tros.|tros
+Laomedon|X|King of Troy|Cheated Apollo and Poseidon of their wages.|ilus
+Tithonus|X|Trojan prince|Given immortality by Eos, not eternal youth.|laomedon
+Memnon|H|King of Ethiopia|Fought at Troy; slain by Achilles.|tithonus,eos
+Andromache|X|Wife of Hector|Enslaved after Troy fell.|@7
+Astyanax|X|Infant prince of Troy|Son of Hector and Andromache.|hector,andromache
+Aerope|X|Queen of Mycenae|Her affair with Thyestes sparked the feud.|catreus,@7
+Hermione|X|Princess of Sparta|Daughter of Menelaus and Helen.|menelaus,helen
+Neoptolemus|H|Son of Achilles|Also called Pyrrhus; fought at Troy.|achilles,deidamia
+Labdacus|X|King of Thebes|Father of Laius.|@5
+Creon of Thebes|X|Regent of Thebes|Enforced harsh decrees after Oedipus.|@7
+Tiresias|H|Blind seer of Thebes|Prophesied for Thebes and Odysseus.|@7
+Pandion|X|King of Athens|Father of Procne and Philomela.|cecrops
+Procne|X|Princess of Athens|Became a nightingale after avenging her sister.|pandion
+Philomela|X|Princess of Athens|Became a swallow after Tereus’s cruelty.|pandion
+Hippolyta|X|Queen of the Amazons|Mother of Hippolytus.|@6
+Sisyphus|X|King of Corinth|Pushes a boulder uphill forever in Tartarus.|aeolus,@5
+Glaucus of Corinth|X|King of Corinth|Father of Bellerophon; eaten by his horses.|sisyphus,merope
+Narcissus|X|Youth of Thespiae|Fell in love with his own reflection.|cephissus,liriope,@7
+Echo|G|Mountain nymph|Cursed to repeat only the last words spoken.|@7
+Daphne|G|Naiad nymph|Turned into a laurel to escape Apollo.|peneus,gaia
+Epimetheus|T|Afterthought|Accepted Pandora; father of Pyrrha.|iapetus,clymene
+Calliope|G|Epic poetry|Eldest Muse; mother of Orpheus.|zeus,mnemosyne
+Clio|G|History|Muse of history.|zeus,mnemosyne
+Erato|G|Love poetry|Muse of lyric verse.|zeus,mnemosyne
+Euterpe|G|Music|Muse of the flute.|zeus,mnemosyne
+Melpomene|G|Tragedy|Muse of tragedy; mother of the Sirens.|zeus,mnemosyne
+Polyhymnia|G|Sacred hymns|Muse of hymns.|zeus,mnemosyne
+Terpsichore|G|Dance|Muse of dance.|zeus,mnemosyne
+Thalia (Muse)|G|Comedy|Muse of comedy.|zeus,mnemosyne
+Urania|G|Astronomy|Muse of the stars.|zeus,mnemosyne
+Clotho|G|The Spinner|Spins the thread of life.|nyx
+Lachesis|G|The Allotter|Measures the thread.|nyx
+Atropos|G|The Inevitable|Cuts the thread.|nyx
+Aglaea|G|Splendour|Grace; wife of Hephaestus.|zeus,eurynome
+Euphrosyne|G|Mirth|Grace of joy.|zeus,eurynome
+Thalia (Grace)|G|Good cheer|Grace of festivity.|zeus,eurynome
+Eunomia|G|Order|Hora of lawful order.|zeus,themis
+Dike|G|Justice|Hora of justice.|zeus,themis
+Eirene|G|Peace|Hora of peace.|zeus,themis
+Alcyoneus|M|Giant|Slain by Heracles.|gaia,uranus
+Porphyrion|M|Giant king|Led the Gigantomachy.|gaia,uranus
+Enceladus|M|Giant|Buried under Etna by Athena.|gaia,uranus
+Polybotes|M|Giant|Crushed by Poseidon.|gaia,uranus
+Mimas|M|Giant|Slain by Hephaestus.|gaia,uranus
+Ephialtes|M|Giant|Blinded by Apollo and Heracles.|gaia,uranus
+Aello|M|Harpy|Storm-swift.|thaumas,electra
+Ocypete|M|Harpy|Swift-flying.|thaumas,electra
+Celaeno|M|Harpy|The dark one.|thaumas,electra
+Podarge|M|Harpy|Mother of Achilles’s horses.|thaumas,electra
+Parthenope|M|Siren|Founded Naples.|achelous,melpomene
+Leucosia|M|Siren|The white one.|achelous,melpomene
+Ligeia|M|Siren|Clear-voiced.|achelous,melpomene
+Pemphredo|M|Graea|Grey sister.|phorcys,ceto
+Deino|M|Graea|Grey sister.|phorcys,ceto
+Enyo (Graea)|M|Graea|Grey sister.|phorcys,ceto
+Linus|H|Musician|Teacher of Heracles.|apollo,urania
+Thoosa|G|Sea nymph|Mother of Polyphemus.|phorcys
+Taygete|G|Pleiad|Mother of Lacedaemon.|atlas,pleione
+Alcyone|G|Pleiad|Mother of Hyrieus.|atlas,pleione
+Celaeno (Pleiad)|G|Pleiad|Loved by Poseidon.|atlas,pleione
+Sterope|G|Pleiad|Wife of Oenomaus.|atlas,pleione
+Merope|G|Pleiad|Wife of Sisyphus.|atlas,pleione
+Electra (Pleiad)|G|Pleiad|Mother of Dardanus.|atlas,pleione
+Heliades|X|Sisters of Phaethon|Wept amber and became poplars.|helios,clymene
+Eosphorus|G|Morning Star|Dawn’s herald.|astraeus,eos
+Ceyx|X|King of Trachis|Became a kingfisher.|eosphorus
+Io|X|Priestess of Hera|Turned into a heifer by Zeus.|inachus
+Epaphus|H|King of Egypt|Son of Zeus and Io.|zeus,io
+Belus|X|King of Egypt|Father of Danaus.|epaphus
+Danaus|X|King of Argos|Father of the fifty Danaids.|belus
+Aegina|X|Nymph|Gave her name to Aegina.|asopus
+Cyrene|G|Nymph|Mother of Aristaeus.|peneus
+Aristaeus|H|Beekeeper god|Taught beekeeping.|apollo,cyrene
+Tyro|X|Princess of Elis|Mother of Pelias and Neleus.|@5
+Neleus|X|King of Pylos|Twin of Pelias.|poseidon,tyro
+Nestor|X|King of Pylos|Wise counsellor at Troy.|neleus
+Antilochus|X|Prince of Pylos|Killed by Memnon.|nestor
+Machaon|H|Healer at Troy|Son of Asclepius.|asclepius,epione
+Podalirius|H|Healer at Troy|Son of Asclepius.|asclepius,epione
+Oenomaus|X|King of Pisa|Killed suitors in chariot races.|ares
+Oenopion|X|King of Chios|Blinded Orion.|dionysus,ariadne
+Staphylus|X|Argonaut|Son of Dionysus.|dionysus,ariadne
+Cleodaeus|X|Heraclid|Son of Hyllus.|hyllus
+Tlepolemus|X|Rhodian leader|Fought at Troy.|heracles
+Macaria|X|Daughter of Heracles|Died to save the Heraclids.|heracles,deianira
+Sthenelus|X|King of Mycenae|Son of Perseus.|perseus,andromeda
+Eurystheus|X|King of Mycenae|Set the Twelve Labours.|sthenelus
+Haemon|X|Prince of Thebes|Betrothed to Antigone.|creonofthebes
+Thersander|X|King of Thebes|Son of Polynices.|polynices
+Pelopia|X|Princess of Mycenae|Mother of Aegisthus.|thyestes
+Chrysothemis|X|Princess of Mycenae|Sister of Electra.|agamemnon,clytemnestra
+Tisamenus|X|King of Argos|Son of Orestes.|orestes,hermione
+Creusa|X|Trojan princess|Lost fleeing Troy.|priam,hecuba
+Polyxena|X|Trojan princess|Sacrificed at Achilles’s tomb.|priam,hecuba
+Troilus|X|Trojan prince|Killed by Achilles.|priam,hecuba
+Helenus|X|Seer of Troy|Twin of Cassandra.|priam,hecuba
+Deiphobus|X|Trojan prince|Wed Helen after Paris.|priam,hecuba
+Latinus|X|King of Latium|Father of Lavinia.|@8
+Lavinia|X|Latin princess|Wife of Aeneas.|latinus
+Silvius|X|Alban king|Son of Aeneas and Lavinia.|aeneas,lavinia
+Telegonus|H|Son of Circe|Unwittingly slew Odysseus.|odysseus,circe
+Icarius|X|Spartan prince|Father of Penelope.|@6
+Lycomedes|X|King of Scyros|Hid Achilles among his daughters.|@7
+Deidamia|X|Princess of Scyros|Mother of Neoptolemus.|lycomedes
+Mermerus|X|Son of Medea|Slain by his mother.|jason,medea
+Pheres|X|Son of Medea|Slain by his mother.|jason,medea
+Medus|H|Ancestor of the Medes|Son of Medea and Aegeus.|aegeus,medea
+Glauce|X|Corinthian princess|Jason’s second bride.|@7
+Demophon|X|Prince of Athens|Son of Theseus.|theseus,phaedra
+Acamas|X|Prince of Athens|Son of Theseus.|theseus,phaedra
+Catreus|X|King of Crete|Father of Aerope.|minos,pasiphae
+Androgeos|X|Prince of Crete|His death brought the Minotaur’s tribute.|minos,pasiphae
+Cephissus|G|River god|Father of Narcissus.|oceanus,tethys
+Liriope|G|Nymph|Mother of Narcissus.|@6
+Lycaon|X|King of Arcadia|Turned into a wolf by Zeus.|@5
+Callisto|X|Nymph of Artemis|Became the Great Bear.|lycaon
+Arcas|H|Ancestor of the Arcadians|Son of Zeus and Callisto.|zeus,callisto
+Amphictyon|X|King of Athens|Son of Deucalion.|deucalion,pyrrha
+Aeolus|X|Ancestor of the Aeolians|Son of Hellen.|hellen
+Dorus|X|Ancestor of the Dorians|Son of Hellen.|hellen
+Xuthus|X|Father of Ion|Son of Hellen.|hellen
+Ion|X|Ancestor of the Ionians|Son of Xuthus.|xuthus
+Philyra|G|Oceanid|Mother of Chiron.|oceanus,tethys
+Coronis|X|Princess of Thessaly|Mother of Asclepius.|@5
+Athamas|X|King of Orchomenus|Father of Palaemon with Ino.|@7
+Perse|G|Oceanid|Mother of Circe, Aeetes and Pasiphae.|oceanus,tethys
+Idyia|G|Oceanid|Mother of Medea.|oceanus,tethys
+Telephassa|X|Queen of Tyre|Mother of Europa and Cadmus.|@5
+Echion|X|Spartos of Thebes|Sprang from the dragon’s teeth; husband of Agave.|@7
+Periboea|X|Princess of Megara|Mother of Ajax.|@7
+Alcimede|X|Queen of Iolcus|Mother of Jason.|@5
+Oeneus|X|King of Calydon|Father of Meleager and Deianira.|@6
+Althaea|X|Queen of Calydon|Mother of Meleager.|@6
+Epione|G|Soother of pain|Wife of Asclepius.|@6
+Callirhoe|G|Oceanid|Mother of Geryon.|oceanus,tethys
+Dryope|G|Arcadian nymph|Nymph who bore Pan to Hermes and fled in horror from his goat-legged form.|@7
+Eurybia|G|Mastery of the sea|Sea goddess, daughter of Pontus and Gaia, who bore the star-Titan Astraeus, Pallas and Perses to the Titan Crius.|pontus,gaia
+Nephele|G|Cloud nymph|A cloud shaped by Zeus to resemble Hera and used to trick Ixion; she bore the centaur Centaurus.|@5
+Naucrate|X|Cretan servant|Servant in Minos’s household who bore Icarus to Daedalus.|@6
+Praxithea|X|Queen of Athens|Wife of Erechtheus and mother of Orithyia; she consented to sacrifice a daughter to save Athens.|@6
+Endeis|X|Daughter of Chiron|Wife of Aeacus and mother of Peleus and Telamon.|chiron
+Pronoia|G|Oceanid|Oceanid named in some tellings as the mother of Deucalion by Prometheus.|oceanus,tethys
+Pandora|X|First woman|Fashioned from clay by Hephaestus as Zeus’s punishment for Prometheus’s theft of fire; wife of Epimetheus and mother of Pyrrha.|hephaestus`;
+const RL=`uranus>cronus|Urged by Gaia, Cronus ambushed Uranus with an adamantine sickle and cut him down, seizing the throne of the cosmos.
+cronus,rhea|Fearing a prophecy, Cronus swallowed each child; Rhea tricked him with a swaddled stone and hid Zeus.
+cronus>zeus|Zeus was spirited away to Crete; grown, he forced Cronus to disgorge his siblings and led the Titanomachy.
+*uranus>aphrodite|Aphrodite rose from the sea foam that gathered where Uranus’s severed parts fell.
+*pasiphae>minotaur|Cursed with lust for the white Cretan Bull, Pasiphae hid in Daedalus’s wooden cow and bore the Minotaur.
+*medusa>pegasus|When Perseus beheaded Medusa, Pegasus and Chrysaor sprang from her neck, sired earlier by Poseidon.
+danae,zeus|Acrisius locked Danaë in a bronze tower, but Zeus came as a shower of gold. Perseus was born.
+alcmene,zeus|Zeus disguised himself as Amphitryon, Alcmene’s husband, and fathered Heracles.
+leda,zeus|Zeus took the form of a swan to seduce Leda; Helen hatched from her egg.
+europa,zeus|Zeus became a gentle white bull, carried Europa to Crete and fathered Minos.
+semele,zeus|Tricked by Hera, Semele asked to see Zeus in full glory and was consumed; Zeus saved baby Dionysus in his thigh.
+metis,zeus|Zeus swallowed pregnant Metis; Athena then burst from his forehead.
+hera,zeus|Sibling-spouses whose marriage is wrecked by Zeus’s affairs and Hera’s vengeance.
+hades,persephone|Hades seized Persephone; Demeter’s grief caused famine, so she spends part of each year below.
+aphrodite,ares|Adulterous lovers, caught in Hephaestus’s invisible net.
+helen,paris|Aphrodite promised Helen to Paris; her abduction began the Trojan War.
+helen,menelaus|Menelaus married Helen and led the Greeks to retrieve her.
+jason,medea|Medea’s magic won Jason the Fleece; he later abandoned her, and she took terrible revenge.
+circe,odysseus|Circe turned his crew to swine; Odysseus lived with her a year.
+ariadne,theseus|Ariadne helped Theseus escape the Labyrinth; he left her on Naxos.
+medusa,poseidon|Poseidon assaulted Medusa in Athena’s temple, and Athena cursed her into a Gorgon.
+peleus,thetis|Thetis was forced to wed a mortal after a prophecy that her son would surpass his father.
+thetis>achilles|Thetis dipped Achilles in the Styx, leaving only his heel unprotected.
+typhon,echidna|Typhon and Echidna spawned Cerberus, the Hydra, the Chimera, the Sphinx and most of the great monsters.
+*poseidon>cretanbull|Poseidon sent the white bull from the sea for Minos; Pasiphae’s lust for it led to the Minotaur.
+*hephaestus>talos|Hephaestus forged bronze Talos to circle Crete’s shores and hurl rocks at invaders.
+*gaia>python|Gaia’s serpent guarded Delphi until Apollo slew it and took the oracle.
+cadmus,harmonia|Cadmus wed Harmonia with the gods attending; their gifts, a necklace and robe, carried a curse.
+amphitryon,alcmene|Alcmene wed Amphitryon, but Zeus visited her disguised as him the same night; she bore Iphicles and Heracles.
+heracles,megara|Driven mad by Hera, Heracles killed his children by Megara.
+heracles,omphale|As penance Heracles served Queen Omphale, even wearing women’s clothes.
+heracles,deianira|Deianira’s love charm, a robe soaked in Nessus’s blood, burned Heracles alive.
+aegeus,aethra|Aegeus hid sandals and a sword under a boulder for his unborn son Theseus.
+phaedra,theseus|Phaedra’s false accusation against Hippolytus brought about his death.
+boreas,orithyia|Boreas snatched Orithyia from the banks of the Ilissos.
+eurydice,orpheus|Orpheus’s music moved Hades, but he looked back and lost Eurydice forever.
+apollo,hyacinthus|A discus thrown by Apollo, deflected by jealous Zephyrus, killed Hyacinthus; the flower grew from his blood.
+adonis,aphrodite|Aphrodite loved Adonis; after a boar killed him he was shared between her and Persephone.
+endymion,selene|Selene put Endymion into eternal sleep to keep him young.
+dionysus,midas|Dionysus granted Midas the golden touch.
+hecuba,priam|Hecuba dreamed she bore a firebrand; it was Paris, who brought down Troy.
+odysseus,penelope|Penelope fended off suitors for twenty years until Odysseus returned.
+calypso,odysseus|Calypso kept Odysseus on Ogygia for seven years.
+achilles,patroclus|Patroclus wore Achilles’s armour and died to Hector, drawing Achilles back into the war.
+hippodamia,pelops|Pelops won Hippodamia by sabotaging her father’s chariot.
+aegisthus,clytemnestra|Lovers who murdered Agamemnon on his return from Troy.
+ganymede,zeus|Zeus took an eagle’s form to carry Ganymede to Olympus.
+atalanta,meleager|Meleager gave Atalanta the Calydonian Boar’s hide.
+leda,tyndareus|Leda lay with both Tyndareus and Zeus that night; Castor was mortal, Pollux immortal.
+*medusa>chrysaor|Chrysaor emerged alongside Pegasus from Medusa’s neck at her beheading.
+apollo,daphne|Apollo pursued Daphne until she was transformed into a laurel tree to escape him.
+narcissus,echo|Echo pined away for Narcissus while he remained captivated by his own reflection.
+acrisius,proetus|Twin brothers who fought over the throne of Argos, even in the womb.
+aerope,atreus|Atreus’s wife Aerope had an affair with his brother Thyestes, igniting the feud.
+aerope,thyestes|Thyestes seduced Aerope and stole the golden lamb, claiming the throne of Mycenae.
+antigone,creonofthebes|Creon sentenced Antigone to death for burying her brother Polynices.
+oedipus,tiresias|Tiresias revealed that Oedipus himself was the killer he sought.
+hippolyta,theseus|Theseus’s Amazon bride, mother of Hippolytus.
+andromache,hector|Hector bade Andromache farewell before his final duel with Achilles.
+memnon,achilles|Memnon, son of Dawn, was slain by Achilles after killing Antilochus.
+apollo,calliope|Calliope bore Apollo a son, Orpheus, whose lyre charmed beasts and stones.
+io,zeus|Zeus hid Io as a heifer from Hera, who set hundred-eyed Argus to guard her.
+apollo,cyrene|Apollo carried the huntress Cyrene to Libya, where Aristaeus was born.
+callisto,zeus|Zeus seduced Callisto in Artemis’s form; Hera turned her into a bear.
+aegina,zeus|Zeus carried the nymph Aegina to an island; their son Aeacus ruled it.
+achilles,deidamia|Hidden among Lycomedes’s daughters, Achilles fathered Neoptolemus with Deidamia.
+glauce,jason|Jason left Medea for Glauce; Medea’s poisoned robe killed the bride.
+aegeus,medea|Medea sheltered with Aegeus in Athens and bore Medus before trying to poison Theseus.
+eurystheus,heracles|Hera made Eurystheus Heracles’s master for the Twelve Labours.
+aeneas,creusa|Creusa vanished in the flight from Troy; her ghost urged Aeneas toward Italy.
+aeneas,lavinia|Aeneas wed Lavinia, uniting Trojans and Latins.
+dionysus,ariadne|Dionysus found Ariadne abandoned on Naxos and made her his bride.
+oenopion,orion|Oenopion blinded Orion for assaulting his daughter.
+pelopia,thyestes|Violated by her own father Thyestes, Pelopia bore Aegisthus.
+apollo,coronis|Apollo loved Coronis, but a raven reported her infidelity; he slew her and rescued the unborn Asclepius.
+athamas,ino|Athamas went mad; Ino leapt into the sea with Melicertes and became the sea goddess Leucothea.
+cretanbull,pasiphae|Cursed with lust for the white bull, Pasiphae bore the Minotaur.
+*cretanbull>minotaur|The bull’s monstrous son was hidden in Daedalus’s Labyrinth.
+cronus,philyra|Cronus took horse form to hide from Rhea and sired the centaur Chiron on the Oceanid Philyra.
+helios,perse|Helios and the Oceanid Perse had Circe, Aeetes and Pasiphae.
+aeetes,idyia|Aeetes and Idyia’s daughter Medea became the sorceress who aided Jason.
+agenor,telephassa|Agenor sent his sons to seek the abducted Europa; Telephassa died on the search.
+agave,echion|Agave wed Echion, one of the Spartoi sprung from the dragon’s teeth.
+periboea,telamon|Telamon wed Periboea; Heracles prayed that their son be invulnerable.
+alcimede,aeson|Alcimede bore Jason, whom Aeson sent away to be raised by Chiron.
+althaea,oeneus|Oeneus and Althaea’s son Meleager was fated to die when a brand burned away.
+asclepius,epione|Epione bore Asclepius the healers Machaon and Podalirius and the goddess Hygieia.
+callirhoe,chrysaor|Callirhoe bore Chrysaor the three-bodied Geryon.
+oenomaus,sterope|Oenomaus wed Sterope and fathered Hippodamia, whose suitors raced his deadly chariot.
+merope,sisyphus|Merope, the dimmest Pleiad, married the mortal Sisyphus.
+chaos>gaia|From the void Gaia emerged as the broad seat of all things.
+gaia,uranus|Gaia bore Uranus unaided, then took him as consort and bore the Titans, Cyclopes and Hecatoncheires, whom he hid in her depths until she plotted against him.
+erebus,nyx|Darkness and Night united to produce Aether, the bright upper air, and Hemera, day.
+gaia,tartarus|After the Titans’ defeat Gaia lay with Tartarus and bore the monster Typhon.
+oceanus,tethys|The Titan world-river and his sister-wife fathered the river gods and the three thousand Oceanids.
+hyperion,theia|Hyperion and Theia bore the lights of heaven: Helios the sun, Selene the moon and Eos the dawn.
+coeus,phoebe|Coeus and Phoebe bore Leto and Asteria, ancestors of Apollo, Artemis and Hecate.
+clymene,iapetus|Iapetus and the Oceanid Clymene had Atlas, Prometheus and Epimetheus.
+leto,zeus|Pursued by Hera, Leto bore Zeus’s twins Artemis and Apollo on the island of Delos.
+demeter,zeus|Zeus fathered Persephone on his sister Demeter, setting up her abduction by Hades.
+mnemosyne,zeus|Zeus lay with Mnemosyne for nine nights, begetting the nine Muses.
+themis,zeus|Zeus’s counsellor Themis bore the Horae, who govern the seasons and order.
+amphitrite,poseidon|Poseidon won the Nereid Amphitrite as queen of the sea; their son Triton is the sea’s herald.
+doris,nereus|Nereus and the Oceanid Doris had fifty Nereids, among them Thetis and Amphitrite.
+ceto,phorcys|The sea elders Phorcys and Ceto bore the Gorgons, the Graeae, Echidna and other sea monsters.
+anchises,aphrodite|Aphrodite seduced the Trojan shepherd Anchises; their son Aeneas escaped Troy and founded the line of Rome.
+agamemnon,clytemnestra|Clytemnestra, enraged by the sacrifice of Iphigenia, killed Agamemnon on his return from Troy.
+jocasta,laius|Warned that his son would kill him, Laius exposed the infant Oedipus; the prophecy came true.
+jocasta,oedipus|Oedipus unknowingly married his mother Jocasta; when the truth emerged she hanged herself.
+minos,pasiphae|The royal couple of Crete had Ariadne, Phaedra, Androgeos and Catreus.
+andromeda,perseus|Perseus rescued Andromeda from the sea monster Cetus and made her his queen.
+aphrodite,hephaestus|Hephaestus, married to Aphrodite, trapped her and Ares in an invisible net and shamed them before the gods.
+*hephaestus>pandora|At Zeus’s command Hephaestus moulded Pandora from earth and water; the gods adorned her and she opened the jar of evils.
+epimetheus,pandora|Epimetheus ignored Prometheus’s warning and accepted Pandora; their daughter Pyrrha later survived the Flood.
+dryope,hermes|Hermes seduced the nymph Dryope, who fled in horror from their goat-footed son Pan.
+crius,eurybia|The Titan Crius and Eurybia, daughter of Pontus, had Astraeus, Pallas and Perses.
+ixion,nephele|Zeus fashioned a cloud, Nephele, to trick Ixion; their union produced Centaurus, ancestor of the centaurs.
+daedalus,naucrate|Daedalus fathered Icarus on Naucrate, a servant of Minos’s household.
+erechtheus,praxithea|Erechtheus and Praxithea sacrificed a daughter to win Athens victory against Eleusis.
+aeacus,endeis|Aeacus married Endeis, daughter of Chiron; their sons Peleus and Telamon were exiled for killing their half-brother Phocus.
+prometheus,pronoia|Prometheus and Pronoia had Deucalion, whom he warned to build an ark before Zeus’s flood.
+atlas,pleione|Pleione bore Atlas the Pleiades, including Maia, Electra and Taygete.
+gaia,peneus|Some tellings make Gaia the mother of Daphne, who returned to her as a laurel.`;
+const C={P:['Primordial','#a78bfa'],T:['Titan','#f59e0b'],G:['God','#60a5fa'],M:['Monster','#ef4444'],H:['Demigod','#34d399'],X:['Mortal','#e5e7eb']};
+const ERA=['Primordials','Protogenoi','Primal offspring','Titans','Titans & Olympians','Olympian age','Heroic age I','Heroic age II','House of Atreus & Troy','Trojan war','Aftermath'];
+const $=s=>document.querySelector(s),svg=$('#s'),W=$('#w'),N={},E=[],S={},XT=[],seen={},ge=(a,b)=>[a,b].sort()+'',YS=182,XS=148;
+D.split('\n').forEach(l=>{const[n,c,t,b,p]=l.split('|'),id=n.toLowerCase().replace(/\W/g,''),q=p?p.split(','):[];const o=N[id],np=q.filter(x=>x[0]!='@'),g0=+(q.find(x=>x[0]=='@')||'@0').slice(1);N[id]=o?{id,n:o.n,c:o.c,t:t.length>o.t.length?t:o.t,b:b.length>o.b.length?b:o.b,p:np.length>=o.p.length?np:o.p,g0:Math.max(g0,o.g0),k:[]}:{id,n,c,t,b,p:np,g0,k:[]}});
+RL.split('\n').forEach(l=>{let[k,s]=l.split('|');if(k.includes('>'))S[k]=s;else{const a=k.split(',');S[ge(...a)]=s;XT.push(a)}});
+Object.values(N).forEach(n=>{
+ n.p=n.p.filter(x=>N[x]);n.p.forEach(p=>{N[p].k.push(n.id);let s=S[p+'>'+n.id]||'',t='p';if(s[0]=='*'){t='m';s=s.slice(1)}E.push({a:p,b:n.id,t,s:s||`${N[p].n} is a parent of ${n.n}. ${n.b}`})});
+ if(n.p.length==2){const k=ge(...n.p);if(!seen[k]){seen[k]=1;E.push({a:n.p[0],b:n.p[1],t:'c',s:S[k]||`${N[n.p[0]].n} and ${N[n.p[1]].n} became the parents of ${n.n}.`})}}});
+XT.forEach(([a,b])=>{const k=ge(a,b);if(!seen[k]){seen[k]=1;E.push({a,b,t:'c',s:S[k]})}});
+const G={},gen=n=>{if(G[n.id]!=null)return G[n.id];G[n.id]=0;return G[n.id]=Math.max(n.g0,...n.p.map(x=>1+gen(N[x])))};
+Object.values(N).forEach(gen);
+for(let i=0;i<8;i++)Object.values(N).forEach(n=>{if(n.k.length){const g=Math.min(...n.k.map(c=>G[c]))-1;if(g>G[n.id])G[n.id]=g}});
+const R=[],nb={};
+Object.values(N).forEach(n=>{n.g=G[n.id];(R[n.g]=R[n.g]||[]).push(n);nb[n.id]=[]});
+E.forEach(e=>{nb[e.a].push(e.b);nb[e.b].push(e.a)});
+R.forEach(r=>r.forEach((n,i)=>n.x=i*XS));
+for(let it=0;it<10;it++)R.forEach(r=>{r.forEach(n=>{const a=nb[n.id].filter(i=>N[i].g!=n.g);n.bc=a.length?a.reduce((s,i)=>s+N[i].x,0)/a.length:n.x});r.sort((a,b)=>a.bc-b.bc);const w=(r.length-1)*XS/2;r.forEach((n,i)=>n.x=i*XS-w)});
+R.forEach(r=>r.forEach((n,i)=>{n.dy=r.length>9?(i%2?28:-28):0;n.y=n.g*YS+n.dy}));
+const path2=(a,b)=>{if(a.g==b.g){const y=Math.min(a.y,b.y);return`M${a.x} ${a.y-17}Q${(a.x+b.x)/2} ${y-75} ${b.x} ${b.y-17}`}if(a.g>b.g)[a,b]=[b,a];const m=(a.y+b.y)/2;return`M${a.x} ${a.y+17}C${a.x} ${m} ${b.x} ${m} ${b.x} ${b.y-20}`};
+const mw=Math.max(...R.map(r=>r.length))*XS/2;
+const path=(a,b)=>{if(a.g==b.g)return`M${a.x} ${a.g*YS-17}Q${(a.x+b.x)/2} ${a.g*YS-80} ${b.x} ${b.g*YS-17}`;if(a.g>b.g)[a,b]=[b,a];const m=(a.g+b.g)*YS/2;return`M${a.x} ${a.g*YS+17}C${a.x} ${m} ${b.x} ${m} ${b.x} ${b.g*YS-17}`};
+let h='<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a855f7"/></marker></defs>';
+R.forEach((r,g)=>h+=`<line x1="${-mw-200}" x2="${mw+200}" y1="${g*YS-75}" y2="${g*YS-75}" stroke="#d4af3733"/><text class="lb" x="${-mw-190}" y="${g*YS-80}">${ERA[g]||''}</text>`);
+E.forEach((e,i)=>{const d=path2(N[e.a],N[e.b]),mk=e.t=='p'?' marker-end="url(#a1)"':e.t=='m'?' marker-end="url(#a2)"':'';h+=`<g class="e ${e.t}" data-i="${i}"><path class="h" d="${d}"/><path class="v" d="${d}"${mk}/></g>`});
+Object.values(N).forEach(n=>h+=`<g class="nd" data-id="${n.id}" transform="translate(${n.x} ${n.y})"><rect x="-56" y="-17" width="112" height="34" rx="7" stroke="${C[n.c][1]}"/><text text-anchor="middle" y="4">${n.n}</text></g>`);
+W.innerHTML=h;
+$('#ct').textContent=`${Object.keys(N).length} beings · ${E.length} connections`;
+let v={x:0,y:0,k:.5},sel=null,foc=false,off=new Set(),raf,hv=null,tr=null;
+const MM=$('#mm'),bx=-mw-150,bw=2*mw+300,by=-120,bh=R.length*YS+60;
+MM.setAttribute('viewBox',`${bx} ${by} ${bw} ${bh}`);
+MM.innerHTML=Object.values(N).map(n=>`<circle cx="${n.x}" cy="${n.y}" r="${Math.max(bw,bh)/90}" fill="${C[n.c][1]}"/>`).join('')+`<rect id="vr" fill="#d4af3722" stroke="#d4af37" stroke-width="${bw/150}"/>`;
+MM.onclick=e=>{const p=MM.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(MM.getScreenCTM().inverse()),r=svg.getBoundingClientRect();fly(r.width/2-q.x*v.k,r.height/2-q.y*v.k,v.k)};
+const trace=i=>{const s=new Set([i]),up=x=>N[x].p.forEach(p=>{if(!s.has(p)){s.add(p);up(p)}}),dn=x=>N[x].k.forEach(c=>{if(!s.has(c)){s.add(c);dn(c)}});up(i);dn(i);tr=s;paint()};
+const ap=()=>{W.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`);const q=$('#vr');if(q){const r=svg.getBoundingClientRect();q.setAttribute('x',-v.x/v.k);q.setAttribute('y',-v.y/v.k);q.setAttribute('width',r.width/v.k);q.setAttribute('height',r.height/v.k)}};
+$('#fl').innerHTML=Object.entries(C).map(([c,[l,x]])=>`<button class="f" data-c="${c}" style="--c:${x}">${l}</button>`).join(' ');
+function paint(){const f=tr||(foc&&sel?new Set([sel,...nb[sel]]):null);
+ document.querySelectorAll('.f').forEach(b=>b.classList.toggle('o',off.has(b.dataset.c)));$('#fm').classList.toggle('on',foc);$('#clr').hidden=!tr;
+ document.querySelectorAll('.nd').forEach(e=>{const n=N[e.dataset.id];e.style.display=off.has(n.c)?'none':'';e.style.opacity=f&&!f.has(n.id)?.12:1;e.classList.toggle('sel',n.id==sel)});
+ document.querySelectorAll('.e').forEach(e=>{const x=E[e.dataset.i];e.style.display=off.has(N[x.a].c)||off.has(N[x.b].c)?'none':'';const c=hv||sel,tx=tr&&tr.has(x.a)&&tr.has(x.b);e.style.opacity=tr?(tx?1:.05):f?(x.a==sel||x.b==sel?1:.05):sel&&x.a!=sel&&x.b!=sel?.3:1;e.classList.toggle('hl',!!(tr?tx:c&&(x.a==c||x.b==c)))})}
+const lk=i=>`<a data-g="${i}">${N[i].n}</a>`,P=$('#p');
+function showN(i){const n=N[i],sb=Object.values(N).filter(m=>m.id!=i&&m.p.some(x=>n.p.includes(x))).map(m=>m.id),cs=E.filter(e=>e.t=='c'&&(e.a==i||e.b==i)).map(e=>e.a==i?e.b:e.a);
+ P.innerHTML=`<button class="x">×</button><h2>${n.n}</h2><span class="bd" style="background:${C[n.c][1]}">${C[n.c][0]}</span><p class="t">${n.t}</p><p>${n.b}</p><button class="tb">${tr?'Clear trace':'Trace bloodline (ancestors & descendants)'}</button>`+[['Parents',n.p],['Siblings',sb],['Consorts / co-parents',cs],['Children',n.k]].map(([l,a])=>a.length?`<h3>${l}</h3><p>${a.map(lk).join(' · ')}</p>`:'').join('');P.hidden=false}
+function showE(x){document.querySelectorAll('.e').forEach(e=>e.classList.toggle('on',E[e.dataset.i]==x));
+ P.innerHTML=`<button class="x">×</button><h2>${lk(x.a)} ↔ ${lk(x.b)}</h2><span class="bd" style="background:${{p:'#d4af37',c:'#e0457b',m:'#a855f7'}[x.t]}">${{p:'Parent–child',c:'Consorts / lovers',m:'Creation / transformation'}[x.t]}</span><p>${x.s}</p>`;P.hidden=false}
+const pick=i=>{sel=i;tr=null;try{history.replaceState(null,'','#'+i)}catch(_){}showN(i);paint()};
+const fly=(tx,ty,tk)=>{cancelAnimationFrame(raf);const s={...v},t0=performance.now(),st=t=>{const u=Math.min(1,(t-t0)/600),e=u*u*(3-2*u);v={x:s.x+(tx-s.x)*e,y:s.y+(ty-s.y)*e,k:s.k+(tk-s.k)*e};ap();if(u<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+const go=i=>{const n=N[i],r=svg.getBoundingClientRect(),k=1.3;off.delete(n.c);pick(i);fly(r.width/2-n.x*k-(innerWidth>700?145:0),r.height/2-n.y*k,k)};
+const fit=()=>{const r=svg.getBoundingClientRect(),bw=2*mw+500,bh=R.length*YS,k=Math.min(r.width/bw,r.height/bh);fly(r.width/2,r.height/2-(R.length-1)*YS/2*k,Math.max(.1,k))};
+const zm=f=>{const r=svg.getBoundingClientRect();zat(r.width/2,r.height/2,f)};
+const zat=(px,py,f)=>{const k=Math.min(3,Math.max(.1,v.k*f)),q=k/v.k;v.x=px-(px-v.x)*q;v.y=py-(py-v.y)*q;v.k=k;ap()};
+svg.onwheel=e=>{e.preventDefault();const r=svg.getBoundingClientRect();zat(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.15:.87)};
+let d=null;svg.onpointerdown=e=>{cancelAnimationFrame(raf);d={x:e.clientX,y:e.clientY,vx:v.x,vy:v.y,t:e.target,m:0}};
+addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>4)d.m=1;if(d.m){v.x=d.vx+dx;v.y=d.vy+dy;ap()}});
+addEventListener('pointerup',()=>{if(d&&!d.m){const n=d.t.closest('.nd'),g=d.t.closest('.e');if(n)pick(n.dataset.id);else if(g)showE(E[+g.dataset.i])}d=null});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-g]'),f=e.target.closest('.f');if(a){go(a.dataset.g);$('#r').innerHTML='';$('#q').value=''}
+ if(e.target.matches('.x')){P.hidden=true;sel=null;tr=null;paint()}
+ if(e.target.matches('.tb')){tr?(tr=null,paint()):trace(sel);showN(sel)}
+ if(f){tr=null;off.has(f.dataset.c)?off.delete(f.dataset.c):off.add(f.dataset.c);paint()}});
+$('#fm').onclick=()=>{foc=!foc;tr=null;paint()};$('#zi').onclick=()=>zm(1.3);$('#zo').onclick=()=>zm(.77);$('#rs').onclick=fit;$('#rd').onclick=()=>{const a=Object.keys(N);go(a[Math.random()*a.length|0])};
+$('#clr').onclick=()=>{tr=null;paint();if(sel)showN(sel)};
+const sh=(t,l)=>{try{navigator.clipboard.writeText(t)}catch(_){}P.innerHTML=`<button class="x">×</button><h2>${l}</h2><p class="t">Copied if your browser allows it; otherwise select and copy:</p><textarea style="width:100%;height:160px;background:#121a2e;color:#f3ead3">${t.replace(/</g,'&lt;')}</textarea>`;P.hidden=false};
+$('#cp').onclick=()=>sh(location.href.split('#')[0]+(sel?'#'+sel:''),'Link');
+$('#ex').onclick=()=>sh(JSON.stringify({selected:sel,focus:foc,hiddenCategories:[...off],trace:tr?[...tr]:null,view:{x:Math.round(v.x),y:Math.round(v.y),k:+v.k.toFixed(3)},beings:Object.keys(N).length,connections:E.length},null,1),'Export JSON');
+$('#q').onkeydown=e=>{const a=[...document.querySelectorAll('#r a')];if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sx=(sx+(e.key=='ArrowDown'?1:-1)+a.length)%(a.length||1);a.forEach((x,i)=>x.style.background=i==sx?'#1c2640':'')}else if(e.key=='Enter'&&a.length){go(a[Math.max(sx,0)].dataset.g);$('#r').innerHTML='';$('#q').value=''}};
+addEventListener('keydown',e=>{if(e.key=='Escape'){$('#r').innerHTML='';$('#q').value='';P.hidden=true;sel=null;tr=null;paint()}});
+svg.onmouseover=e=>{const n=e.target.closest&&e.target.closest('.nd'),id=n?n.dataset.id:null;if(id!==hv){hv=id;paint()}};
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),AL={hercules:'heracles',herakles:'heracles',ulysses:'odysseus',jupiter:'zeus',jove:'zeus',neptune:'poseidon',pluto:'hades',mars:'ares',venus:'aphrodite',minerva:'athena',saturn:'cronus',kronos:'cronus',bacchus:'dionysus',mercury:'hermes',juno:'hera',vulcan:'hephaestus',diana:'artemis',cupid:'eros',ouranos:'uranus',oidipous:'oedipus',achilleus:'achilles'};let sx=-1;
+const fz=(q,s)=>{let i=0;for(const c of s)if(c==q[i])i++;return i==q.length};
+$('#q').oninput=e=>{const q0=nz(e.target.value.trim()),q=AL[q0]||q0;sx=-1;$('#r').innerHTML=q?Object.values(N).filter(n=>nz(n.n).includes(q)||nz(n.t).includes(q)||fz(q,nz(n.n))).slice(0,8).map(n=>`<a data-g="${n.id}">${n.n} <small>${C[n.c][0]} · ${n.t}</small></a>`).join(''):''};
+ap();paint();fit();
+if(location.hash.length>1&&N[location.hash.slice(1)])setTimeout(()=>go(location.hash.slice(1)),60);
+</script></body></html>
